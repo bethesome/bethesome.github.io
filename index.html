@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>데이터 기반 구조 해석 및 설계 연구실</title>
+<meta name="description" content="건국대학교 글로컬캠퍼스 메카트로닉스공학과 데이터 기반 구조 해석 및 설계 연구실 소개 사이트. 디지털 트윈, 디지털 트윈 구축 사례, 활용 분야를 설명하는 3D 애니메이션 영상 3편과 교수 약력, 대표 논문, 학부 연구생 활동, 학기별 담당 수업, 연구실 Contact 절차를 볼 수 있다. 현실과 가상을 가르는 선을 끌어 보는 3D 로봇 첫 화면이 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="font/suit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:SUIT;font-weight:700 900;font-display:swap;src:url(font/suit.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:400;font-display:swap;src:url(font/nanumsquare-r.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(font/nanumsquare-b.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(font/nanumsquare-eb.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1710);--sheet:light-dark(#eef5f1,#12271c);--ink:light-dark(#0c2317,#e8f2ec);--soft:light-dark(#34493d,#b3c8bc);--line:light-dark(#0c2317,#4d7560);--rule:light-dark(#cfdfd6,#264535);--hot:light-dark(#006f3e,#dbe94a);--teal:#006f3e;--deep:#00512d;--accent:#e1ef00;--fill:#006f3e;--ko:light-dark(#0c2317,#0c2317)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 NanumSquare,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img,video,canvas{max-width:100%;display:block}
+h1,h2,h3{font-family:SUIT,NanumSquare,sans-serif;font-weight:700}h2{font-size:clamp(28px,3.6vw,45px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}h3{font-size:20px;line-height:1.4}b,strong{font-weight:800}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(4.5vw,18px)}.in{max-width:1240px;margin:auto}
+.lead{max-width:62ch;margin-top:16px;color:var(--soft);font-size:18px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;align-items:center;gap:24px;padding:0 max(4.5vw,18px);height:60px}
+header b{font-family:SUIT,NanumSquare;font-weight:700;white-space:nowrap;font-size:16px}header nav{margin-left:auto;display:flex;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;padding:0 10px;line-height:60px;font-size:15px;font-weight:700;text-decoration:none;color:#d3ebde}header nav a:hover{color:var(--accent)}
+#hero{position:relative;height:clamp(560px,calc(100svh - 60px),780px);background:var(--teal);overflow:hidden;--x:60%}
+#real,#twin,#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#real{background:radial-gradient(60% 75% at 45% 45%,#46705c,#1f3d30 55%,#0b1d15)}
+#twin{background:#fff linear-gradient(#e0ebe4 1px,transparent 1px) 0 0/38px 38px;clip-path:inset(0 0 0 var(--x))}#twin::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e0ebe4 1px,transparent 1px) 0 0/38px 38px}
+#hero .txt{position:absolute;left:max(4.5vw,18px);top:50%;transform:translateY(-56%);width:min(39vw,520px);color:#fff;z-index:3;pointer-events:none}#hero .txt a{pointer-events:auto}
+h1{font-size:clamp(33px,4.05vw,56px);line-height:1.22;letter-spacing:-.03em}h1 span{white-space:nowrap}
+#hero .txt p{margin-top:18px;font-size:18px;line-height:1.6;color:#e6f3ec}#hero .txt .at{font-size:16px;color:#b7d8c6}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.go a{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border-radius:5px;font-weight:800;text-decoration:none;background:var(--accent);color:#0c2317}.go a+a{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #9ccbb3}
+#cut{position:absolute;top:0;bottom:0;left:var(--x);width:52px;margin-left:-26px;z-index:4;cursor:ew-resize;touch-action:pan-y;border:0;background:none;padding:0}#cut::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:6px;background:#0c2317}
+#cut i{position:absolute;left:0;bottom:92px;width:52px;height:52px;border-radius:50%;background:var(--accent);border:4px solid #0c2317}#cut i::before,#cut i::after{content:"";position:absolute;top:14px;border:8px solid transparent}#cut i::before{left:0;border-right-color:#0c2317}#cut i::after{right:0;border-left-color:#0c2317}
+.tag{position:absolute;bottom:26px;z-index:3;font-weight:800;font-size:16px;padding:6px 16px;border-radius:99px;white-space:nowrap;pointer-events:none}#t1{right:calc(100% - var(--x) + 18px);background:var(--fill);color:#fff}#t2{left:calc(var(--x) + 18px);background:#0c2317;color:#fff}
+@media(max-width:900px){header{gap:12px}header b{display:none}header nav{margin:0 -10px}
+#hero{height:auto;padding-top:34px}#hero .txt{position:relative;top:0;transform:none;width:auto;padding-bottom:18px;left:0;padding-inline:max(4.5vw,18px)}#hero .stage{position:relative;height:clamp(330px,62vw,480px)}#hero{--x:50%}#cut i{bottom:auto;top:12px}}
+@media(min-width:901px){#hero .stage{position:absolute;inset:0}}
+</style>
+<header><b>데이터 기반 구조 해석 및 설계 연구실</b><nav aria-label="목차"><a href="#twin-video">디지털 트윈</a><a href="#pipeline">구축 사례</a><a href="#use">활용 분야</a><a href="#professor">지도교수</a><a href="#life">학부 연구생</a><a href="#ready">지원 방법</a><a href="#contact">연락</a></nav></header>
+<section id="hero"><div class="txt"><h1><span>데이터 기반</span> <span>구조 해석 및</span> <span>설계 연구실</span></h1><p>로봇으로 구조물을 재고, 그 데이터로 실물과 똑같이 반응하는 가상 모델을 만듭니다.</p><p class="at">건국대학교 글로컬캠퍼스 메카트로닉스공학과<br>국제교육관 110호</p><div class="go"><a href="#twin-video">영상으로 보기</a><a href="#contact">연락처 보기</a></div></div>
+<div class="stage"><div id="real"></div><div id="twin"></div><canvas id="c3" aria-hidden="true"></canvas><button id="cut" role="slider" aria-label="현실과 디지털 트윈의 경계" aria-valuemin="5" aria-valuemax="95" aria-valuenow="60"><i></i></button><span class="tag" id="t1">현실</span><span class="tag" id="t2">디지털 트윈</span></div></section>
+
+<style>
+.film{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:start;margin-top:clamp(28px,4vw,44px)}
+.film video{width:100%;aspect-ratio:16/9;background:#006f3e;border:3px solid var(--line);border-radius:6px}.fr{position:relative}.pl{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;border-radius:6px}.pl i{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:var(--accent);border:4px solid #0c2317}.pl i::before{content:"";position:absolute;left:33px;top:23px;border:19px solid transparent;border-left:28px solid #0c2317;border-right:0}.pl:hover i{background:#f3ff3d}.pl span{position:absolute;right:18px;bottom:18px;background:#0c2317;color:#fff;border-radius:99px;padding:3px 14px;font-size:15px;font-weight:800}
+.nar{max-width:70ch;padding:4px 0 2px 26px;border-left:0}.side .nar p{margin:0 0 12px;line-height:1.7;color:var(--soft);font-size:16px}.side .nar p:last-child{margin-bottom:0}
+.side p{margin-bottom:18px}details{margin-top:14px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"+";font-size:22px;color:var(--hot);width:18px}details[open] summary::before{content:"−"}details p{max-width:70ch;color:var(--soft);font-size:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,4vw,52px);border:3px solid var(--line);border-radius:6px;overflow:hidden;background:var(--sheet)}.three>div{padding:26px 26px 30px}.three>div+div{border-left:3px solid var(--line)}.three p{margin-top:8px;font-size:16px;color:var(--soft)}
+@media(max-width:520px){.pl i{transform:scale(.72)}.pl span{right:10px;bottom:10px}}@media(max-width:900px){.film{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.three>div+div{border-left:0;border-top:3px solid var(--line)}}
+</style>
+<section class="band" id="twin-video"><div class="in"><h2>디지털 트윈이란?</h2><p class="lead">실제 하드웨어를 본떠 가상 공간에 똑같은 모델을 만들고, 둘을 실시간·양방향으로 연결하는 기술입니다. 미래를 미리 계산해 보거나, 현실에서 비싼 실패를 가상에서 먼저 겪어 보는 데 씁니다.</p>
+<div class="film" data-v="dt"></div>
+<p class="lead" style="margin-top:clamp(32px,4vw,52px)">설계, 제조, 유지보수의 디지털 트윈은 따로 떨어져 있지 않습니다. 한 단계의 데이터가 다음 단계로 이어지며, 결국 제품의 <b>공학적 생애 전주기</b>를 이룹니다.</p>
+<div class="three" style="margin-top:24px"><div><h3>Digital Twin for Design</h3><p>설계 단계의 디지털 트윈입니다. 실제 물성치를 반영한 구조 해석 모델로 변형과 취약한 곳을 미리 예측하고, 그 결과로 설계를 개선합니다.</p></div><div><h3>Digital Twin for Manufacturing</h3><p>제조 단계의 디지털 트윈입니다. 설비와 공정을 가상 공간에 옮겨 새 공정을 미리 검증하고, 측정한 결과를 공정 조건에 되돌려 품질을 높입니다.</p></div><div><h3>Digital Twin for Maintenance, Repair and Operation (MRO)</h3><p>운용과 유지보수 단계의 디지털 트윈입니다. 사용 중인 구조물의 상태를 모델과 동기화해 이상을 진단하고, 수리 시기를 예측합니다. 여기서 얻은 데이터는 다음 설계에 다시 쓰입니다.</p></div></div></div></section>
+
+<style>
+#use{background:var(--teal);color:#fff;--ink:#fff;--soft:#d3ebde;--line:#fff;--rule:#2f8c62;--hot:#e1ef00;--sheet:#005a32}
+</style>
+
+<style>
+.flow{counter-reset:n;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 24px;margin-top:clamp(36px,4vw,56px)}.flow li{counter-increment:n;grid-column:span 2;border-top:3px solid var(--line);padding-top:14px;position:relative}.flow li::before{content:counter(n);display:block;font-family:SUIT,NanumSquare;font-size:42px;line-height:1;font-weight:700;color:var(--hot);margin-bottom:10px}.flow li:nth-child(n+4){grid-column:span 3}.flow p{color:var(--soft);font-size:16px;margin-top:6px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr);gap:26px}.flow li,.flow li:nth-child(n+4){grid-column:auto;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:8px}.flow li::before{grid-row:1/3}}
+</style>
+<section class="band" id="pipeline"><div class="in"><h2>디지털 트윈 구축 사례</h2><p class="lead">비전 스캐닝과 광학식 변위 측정 데이터를 디지털 트윈·AI와 연결합니다. 상태 확인, 고장 부위 진단, 수리 시기 예측까지 한 흐름으로 이어지는 시스템이 목표입니다.</p>
+<div class="film" data-v="pipe"></div>
+<ol class="flow"><li><h3>3D 모델 확보와 비전 스캐닝</h3><p>대상 물체의 3D 모델 파일을 준비하고, 로봇에 단 비전 센서로 표면을 스캔합니다.</p></li><li><h3>부분 정합과 6자유도 자세 추정</h3><p>스캔한 점(포인트 클라우드)을 모델에 겹쳐 맞춰, 물체의 위치 셋과 회전 셋을 알아냅니다.</p></li><li><h3>법선 방향으로 5cm까지 접근해 변위 측정</h3><p>휘어진 면은 비스듬히 재면 틀어집니다. 점마다 표면에 수직인 방향을 구해 다가가고, 거리를 정밀 보정한 뒤 광학식 측정기로 잽니다.</p></li><li><h3>CSV로 정리해 FEM에 입력</h3><p>측정값을 표로 뽑아 시뮬레이션에 넣습니다.</p></li><li><h3>FEM 역해석으로 물성치를 찾아 동기화</h3><p>계산한 변형이 측정값과 같아지는 물성치 조합을 찾습니다. 맞춰진 모델은 실물과 함께 움직이는 디지털 트윈이 됩니다.</p></li></ol>
+</div></section>
+
+<section class="band" id="use"><div class="in"><h2>이 기술은 어디에 쓰일까?</h2><p class="lead">6자유도 자세 추정, 변위 측정, 제조 피드백, 로봇 제어. 파이프라인을 이루는 네 가지 기술이 자동차 조립, 휴머노이드 로봇, 3D 프린터의 진동과 출력물 강도, 철강, 이차전지, 공항, 버티포트에서 어떻게 쓰일 수 있는지 영상으로 보여 줍니다.</p>
+<div class="film" data-v="use"></div></div></section>
+
+<style>
+#professor{background:var(--sheet)}.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);gap:clamp(28px,4vw,64px)}.who h2 small{font-family:NanumSquare;display:block;font-size:19px;font-weight:700;letter-spacing:0;color:var(--soft);margin-top:10px}
+.facts{margin-top:24px;display:grid;gap:12px}.facts dt{font-size:15px;color:var(--soft)}.facts dd{font-weight:700}
+.cv li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--rule)}.cv time{font-variant-numeric:tabular-nums;color:var(--soft);font-size:16px}.cv li:first-child time{color:var(--hot);font-weight:800}.cv b{font-weight:800;display:block}.cv span{color:var(--soft);font-size:16px}
+.pap{margin-top:clamp(36px,4vw,56px)}.pap ol{margin-top:14px}.pap li{border-top:1px solid var(--rule);display:grid;grid-template-columns:62px minmax(0,1fr) 300px;gap:16px 22px;padding:16px 0;align-items:start}.pap video{width:100%;aspect-ratio:16/9;display:block;background:#006f3e;border:2px solid var(--line);border-radius:6px}.pnote{margin-top:6px;color:var(--soft);font-size:16px}@media(max-width:760px){.pap li{grid-template-columns:52px minmax(0,1fr)}.pap video{grid-column:2;max-width:440px}}.pap time{font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums}.pap a{font-weight:800;line-height:1.45;text-decoration-color:var(--rule)}.pap a:hover{text-decoration-color:var(--accent)}.pap span{display:block;font-size:15px;color:var(--soft);margin-top:3px}
+@media(max-width:900px){.who{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.cv li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="professor"><div class="in"><div class="who"><div><h2>김원곤 교수<small>건국대학교 글로컬캠퍼스 메카트로닉스공학과 조교수</small></h2><dl class="facts"><div><dt>학위</dt><dd>서울대학교 기계·항공공학부 기계공학전공 공학박사</dd></div><div><dt>연구 키워드</dt><dd>Model V&amp;V, Digital Twin, Model Calibration &amp; Updating</dd></div><div><dt>교수실</dt><dd>국제교육관 318호 · 043-840-3628</dd></div><div><dt>논문·이력</dt><dd><a href="https://scholar.google.com/citations?user=ppQuBvsAAAAJ&hl=ko">구글 스칼라 프로필</a></dd></div></dl></div>
+<ol class="cv"><li><time>2025.09 ~ 현재</time><div><b>건국대학교 글로컬캠퍼스 메카트로닉스공학과</b><span>조교수</span></div></li><li><time>2024.05 ~ 2025.09</time><div><b>서울대학교 항공우주신기술연구소</b><span>연수연구원</span></div></li><li><time>2023.06 ~ 2024.02</time><div><b>Imperial College London, Department of Aeronautics</b><span>Research Associate</span></div></li><li><time>2022.03 ~ 2023.06</time><div><b>서울대학교 정밀기계설계공동연구소</b><span>연수연구원</span></div></li><li><time>2015.09 ~ 2022.03</time><div><b>서울대학교 기계·항공공학부</b><span>Research Assistant (지도교수: 윤병동)</span></div></li></ol></div>
+<div class="pap"><h3>대표 논문</h3><ol id="papers"></ol></div></div></section>
+
+<style>
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,44px)}.get li{padding:13px 0;border-top:1px solid var(--rule)}.get h3{margin-bottom:12px}
+.mem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.mem li{background:var(--sheet);border-radius:6px;padding:20px 24px}.mem b{display:block;font-size:20px;line-height:1.4}.mem a{display:inline-block;margin-top:4px;font-size:16px;color:var(--soft);overflow-wrap:anywhere}@media(max-width:760px){.mem{grid-template-columns:minmax(0,1fr)}}
+.ed-h{margin-top:clamp(40px,5vw,64px);font-size:clamp(22px,2.4vw,28px)}.edu{margin-top:clamp(26px,3.4vw,40px);padding-top:clamp(20px,2.6vw,28px);border-top:2px solid var(--line)}.edu .bar{margin-top:0;align-items:start}.edu .bar .t{display:block;flex:1 1 auto}.bar [hidden]{display:none}.edu .t h4{font-size:clamp(18px,1.9vw,22px);line-height:1.4;font-weight:800}.edu .t p{color:var(--soft);margin-top:4px;max-width:62ch}.bar button:disabled{opacity:.3;cursor:default}.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:10px}.shots figure{flex:0 0 min(360px,78vw);scroll-snap-align:start}.shots img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}.shots figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:clamp(40px,5vw,64px)}.bar div{display:flex;gap:8px;flex:none}.bar button{width:46px;height:46px;border:2px solid var(--line);border-radius:50%;background:none;cursor:pointer;position:relative}.bar button::before{content:"";position:absolute;left:17px;top:15px;width:10px;height:10px;border:solid var(--ink);border-width:3px 3px 0 0;transform:rotate(45deg);margin-left:-3px}.bar button:first-child::before{transform:rotate(225deg);margin-left:3px}
+@media(max-width:760px){.get{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="life"><div class="in"><h2>학부 연구생이 경험할 수 있는 것</h2><p class="lead">구조 해석은 로봇, 반도체, 이차전지 어디에나 쓰여서 자기 관심 분야와 합치기 좋습니다. 직접 맡아 진행하는 연구와 스스로 공부하는 관심 분야에 따라, 경험할 수 있는 범위도 더 넓어집니다.</p>
+<div class="get"><div><h3>경험할 수 있는 것</h3><ul><li>FEM(유한요소해석)</li><li>로봇 암 제어</li><li>디지털 트윈 시뮬레이션</li><li>광학 변위 측정기 운용</li><li>3D 프린팅</li></ul></div><div><h3>지원받는 것</h3><ul><li>개인 자리와 개인 모니터</li><li>산학협력 프로젝트 직접 참여</li><li>교내외 연구실 관련 교육</li><li>대한기계학회 등 외부 학회·세미나 참여</li></ul></div></div>
+<h3 class="ed-h">학부 연구생</h3><ul class="mem"><li><b>전순범</b><a href="mailto:jsb8864@kku.ac.kr">jsb8864@kku.ac.kr</a></li><li><b>박원영</b><a href="mailto:ericpark0305@gmail.com">ericpark0305@gmail.com</a></li></ul>
+<h3 class="ed-h">직접 다녀온 교육 현장</h3><p class="lead" style="margin-top:6px">연구실에서 함께 다녀온 교육입니다.</p>
+<div class="edu" data-k="batt"><div class="bar"><div class="t"><h4>AI 기반 전극·단전지 제조공정 Pilot 실습 교육</h4><p>이차전지 전극을 만들고 셀로 조립하는 공정을 파일럿 장비로 직접 실습했습니다.</p></div><div><button class="pv" aria-label="이전 사진"></button><button class="nx" aria-label="다음 사진"></button></div></div><div class="shots" tabindex="0" aria-label="전극·단전지 제조공정 실습 사진"></div></div>
+<div class="edu" data-k="fib"><div class="bar"><div class="t"><h4>고도 분석기법 및 AI 기반 정량화 교육</h4><p>이온빔 전자현미경(FIB-SEM)과 X선 CT로 배터리 시료의 단면과 내부를 들여다보고, 분석 결과를 정량화하는 방법을 배웠습니다.</p></div><div><button class="pv" aria-label="이전 사진"></button><button class="nx" aria-label="다음 사진"></button></div></div><div class="shots" tabindex="0" aria-label="고도 분석기법 교육 사진"></div></div>
+<div class="edu" data-k="ros"><div class="bar"><div class="t"><h4>대한기계학회 IT지능융합부문 2026년 하계 ROS 2 강습회</h4><p>ROS 2와 Jetson Orin을 올린 이동 로봇으로 Physical AI 챌린지를 실습했습니다.</p></div><div><button class="pv" aria-label="이전 사진"></button><button class="nx" aria-label="다음 사진"></button></div></div><div class="shots" tabindex="0" aria-label="ROS 2 강습회 사진"></div></div>
+</div></section>
+
+<style>
+.step{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(20px,3vw,32px)}.step li{counter-increment:s;background:#005a32;border-radius:6px;padding:22px 24px 26px;position:relative}.step li::before{content:counter(s);display:block;font-family:SUIT,NanumSquare;font-size:42px;line-height:1;font-weight:700;color:var(--hot);margin-bottom:12px}.step li+li::after{content:"";position:absolute;left:-19px;top:36px;border:9px solid transparent;border-left:13px solid var(--hot);border-right:0}.step b{font-size:20px}.step p{color:var(--soft);margin-top:4px}@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.step li+li::after{left:50%;top:-18px;border:9px solid transparent;border-top:13px solid var(--hot);border-bottom:0}}
+#ready{background:var(--teal);color:#fff;--ink:#fff;--soft:#d3ebde;--rule:#2f8c62;--hot:#e1ef00}
+.part+.part{margin-top:clamp(48px,6vw,80px);padding-top:clamp(36px,4.5vw,56px);border-top:1px solid var(--rule)}#ready h2{font-size:clamp(26px,3.2vw,40px)}.sem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(20px,3vw,32px)}.sem>div{border-top:3px solid var(--hot);padding-top:14px}.sem h3{color:var(--hot);margin-bottom:8px}.sem li{padding:9px 0;border-top:1px solid var(--rule);font-size:18px;font-weight:700}.sem li:first-child{border-top:0}@media(max-width:1000px){.sem{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sem{grid-template-columns:minmax(0,1fr)}}
+.pref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(20px,3vw,32px)}.pref li{background:#005a32;border-radius:6px;padding:22px 24px 26px;border-top:4px solid var(--hot)}.pref b{font-size:19px;line-height:1.4;display:block}.pref p{color:var(--soft);margin-top:8px}@media(max-width:900px){.pref{grid-template-columns:minmax(0,1fr)}}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);gap:clamp(32px,4vw,64px);margin-top:clamp(28px,4vw,44px)}.rd .c li{font-size:clamp(22px,2.4vw,30px);font-weight:700;line-height:1.3;padding:12px 0;border-top:1px solid var(--rule)}.rd .p li{padding:16px 0;border-top:1px solid var(--rule)}.rd .p p{color:var(--soft);margin-top:4px}.rd>div>h3{margin-bottom:12px;color:var(--soft);font-size:17px;font-weight:800}
+@media(max-width:760px){.rd{grid-template-columns:minmax(0,1fr)}}
+#contact{background:var(--accent);color:#0c2317}#contact h2{color:#00512d}#contact .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end}#contact .mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}#contact .mail b{font-family:SUIT,NanumSquare;font-weight:700;font-size:clamp(24px,3.2vw,38px);line-height:1.2;user-select:all}#contact button{min-height:46px;padding:0 20px;border-radius:5px;border:0;background:#006f3e;color:#fff;font-weight:800;cursor:pointer}#contact :focus-visible{outline-color:#0c2317}#contact dl{display:grid;gap:12px}#contact dt{font-size:15px}#contact dd{font-weight:800;font-size:18px}
+footer{background:#00391f;color:#b7d8c6;padding:22px max(4.5vw,18px);font-size:14px}
+@media(max-width:760px){#contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ready"><div class="in">
+<div class="part"><h2>김원곤 교수님 담당 수업</h2><div class="sem"><div><h3>2027년 1학기 (예정)</h3><ul><li>AI디지털트윈</li><li>과학연구 방법과 디지털 도구</li></ul></div><div><h3>2026년 2학기</h3><ul><li>기계공학실험</li><li>기계제도및실습</li><li>지능로봇공학및실습</li><li>전기구동계설계</li></ul></div><div><h3>2026년 1학기</h3><ul><li>기계공학과융합기술</li><li>성신의대학생활지도</li></ul></div><div><h3>2025년 2학기</h3><ul><li>미래모빌리티</li><li>디지털제어</li><li>지능로봇공학및실습</li></ul></div></div></div>
+<div class="part"><h2>이런 학생이면 더 좋아요</h2><ul class="pref"><li><b>나만의 관심 분야와 호기심, 적극성</b><p>연구실 핵심 기술과 합칠 자신만의 주제를 적극적으로 찾는 사람이면 좋습니다.</p></li><li><b>고체역학, 정역학, AI디지털트윈을 듣고 오면 좋아요</b><p>저학년이라 아직 배우지 않았어도 괜찮습니다. 들어온 뒤에 수강해도 됩니다.</p></li><li><b>기계를 메인으로 한 융합 연구</b><p>기계만 하는 것이 아니라, 기계를 중심에 두고 전자, 통신, 전기, 3D CAD, 3D 프린팅 등 다양한 분야를 융합해 진행합니다.</p></li></ul></div>
+<div class="part"><h2>연구실 Contact 절차</h2><ol class="step"><li><b>교수님께 메일 보내기</b><p>관심 있는 분야와 간단한 소개를 적어 보냅니다.</p></li><li><b>미팅 날짜 잡기</b><p>교수님과 가능한 날짜를 정합니다.</p></li><li><b>온라인 1대1 미팅</b><p>그동안 진행한 프로젝트나 성과를 주제로 온라인에서 미팅합니다.</p></li></ol></div>
+</div></section>
+<section class="band" id="contact"><div class="in"><div><h2>연락처</h2><p class="lead" style="margin-top:10px">연구실이 궁금하면 메일로 편하게 물어보세요.</p><div class="mail"><b id="em">wgkim1@kku.ac.kr</b><button id="cp">주소 복사</button></div></div><dl><div><dt>연구실</dt><dd>국제교육관 110호</dd></div><div><dt>교수실</dt><dd>국제교육관 318호 · 043-840-3628</dd></div><div><dt>교수 소개 페이지</dt><dd><a href="https://mechatronics.kku.ac.kr/cms/FR_CON/index.do?MENU_ID=80&CONTENTS_NO=&P_TAB_NO=&TAB_NO=&C_ID=362&C_IDX=595746&VIEW_SCREEN=Y#fc03">메카트로닉스공학과 홈페이지</a></dd></div></dl></div></section>
+<footer>건국대학교 글로컬캠퍼스 메카트로닉스공학과 데이터 기반 구조 해석 및 설계 연구실. 영상 속 3D 장면과 수치는 이해를 돕기 위한 예시입니다.</footer>
+
+<script>{
+const $=i=>document.getElementById(i),mmss=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`;
+const FILMS=/*FILMS*/{"dt": {"file": "digital-twin", "title": "디지털 트윈이란?", "about": "실물과 가상 모델이 어떻게 이어지는지, 제조·로봇·구조 해석에서 각각 어떻게 쓰이는지 보여 줍니다.", "lines": ["디지털 트윈. 이름은 한 번쯤 들어 보셨죠?", "현실에 있는 기계를 그대로 본떠서, 가상 공간에 쌍둥이를 하나 더 만드는 기술입니다.", "핵심은 연결입니다. 센서 데이터는 가상으로 올라가고, 분석 결과는 다시 현실로 내려옵니다.", "그래서 실패는 가상에서 먼저 합니다. 몇 번을 부딪혀도, 현실의 기계는 멀쩡하니까요.", "디지털 트윈은 크게 세 분야로 나눠 볼 수 있습니다.", "첫째, 제조. 공장을 통째로 옮겨 놓고, 설비 배치와 새 공정을 미리 검증합니다.", "둘째, 로봇. 가상 공간에서 먼저 연습시켜, 하드웨어 손상은 줄이고 학습은 빠르게 합니다.", "셋째, 구조 해석. 실제 재료의 성질을 모델에 넣고, 지금 이 구조물이 받는 힘과 변형을 실시간으로 맞춥니다.", "우리 연구실은 바로 이 세 번째, 구조 해석 디지털 트윈을 핵심으로 연구합니다."], "total": 68.4}, "pipe": {"file": "pipeline", "title": "디지털 트윈 구축 사례", "about": "로봇 스캔에서 시작해 디지털 트윈 동기화까지, 지금 진행하는 연구의 전체 흐름과 쓰임새입니다.", "lines": ["로봇이 구조물을 재고, 그 데이터로 디지털 트윈을 만듭니다. 우리 연구실의 연구 흐름입니다.", "먼저, 물체의 삼차원 모델을 준비하고, 로봇이 표면을 스캔합니다.", "스캔한 점들을 모델에 겹쳐 맞추면, 물체가 어디에 어떤 방향으로 놓였는지 알 수 있습니다. 위치 셋, 회전 셋. 6자유도 자세입니다.", "그런데 휘어진 표면은, 비스듬히 재면 값이 틀어집니다. 그래서 점마다, 표면에 똑바로 선 방향, 법선을 구하고, 로봇을 그 방향으로 맞춥니다.", "법선 방향을 유지한 채 다가가, 5cm 거리를 정밀하게 맞추고, 변위를 측정합니다.", "측정값은 표로 정리되어, 유한요소해석 시뮬레이션으로 들어갑니다.", "이제 거꾸로 풉니다. 계산한 변형이 측정값과 같아질 때까지, 재료의 성질을 바꿔 가며 최적의 조합을 찾습니다.", "성질이 맞춰진 가상 모델은, 지금 이 물체와 똑같이 움직이는 디지털 트윈이 됩니다.", "상태 확인부터 고장 진단, 수리 시기 예측까지. 하나로 이어지는 시스템이 우리의 목표입니다.", "이 흐름은 이차전지 모듈 용접부의 이상 해석이나, 무인기의 이상 진단 같은 곳에 쓸 수 있습니다."], "total": 92.3}, "use": {"file": "applications", "title": "이 기술은 어디에 쓰일까?", "about": "장면마다 아래쪽에 네 가지 기술 중 무엇을 쓰는지 표시했습니다. 이차전지는 지금 연구 중인 분야이고, 나머지는 활용할 수 있는 예입니다.", "lines": ["재고, 맞추고, 되돌려 주는 기술. 어디에 쓰일 수 있을까요?", "자동차 공장. 나사를 조이려면, 구멍의 위치와 방향을 정확히 알아야 합니다. 6자유도 추정으로 구멍을 찾고, 로봇이 곧게 맞춰 조입니다.", "휴머노이드 로봇도 같습니다. 부품이 아무렇게나 놓여 있어도, 알아보고 집어서, 제자리에 정확히 꽂습니다.", "3D 프린터. 노즐이 빠르게 움직이면 프레임이 떨려, 출력물 표면에 물결 자국이 남습니다. 진동을 해석해, 그 결과를 출력 조건에 바로 되돌려 줍니다.", "출력한 부품은 강성과 강도까지 확인합니다. 유한요소해석으로 처짐과 약한 곳을 찾고, 채움 밀도와 벽 두께를 다시 정합니다.", "철강 공장. 강판의 굴곡을 재서, 롤러의 누르는 힘에 바로 되돌려 줍니다. 이것이 제조 피드백입니다.", "이차전지 공장. 용접부를 하나씩 재서 이상을 찾고, 용접 조건을 다시 맞춥니다.", "공항. 로봇이 항공기 표면을 따라가며, 눈에 잘 안 보이는 변형을 찾아냅니다.", "버티포트. 내려앉은 기체를 바로 점검해, 다음 비행 전에 이상을 진단합니다.", "로봇 제어와 측정, 그리고 디지털 트윈. 구조물이 있는 곳이라면 어디든 넓혀 갈 수 있습니다."], "total": 100.4}}/*END*/;
+document.querySelectorAll('.film').forEach(el=>{const f=FILMS[el.dataset.v];if(!f)return;
+ el.innerHTML=`<div><div class="fr"><video playsinline preload="metadata" poster="video/${f.file}.jpg" src="video/${f.file}.mp4?v=110" aria-label="${f.title}"></video><button class="pl" aria-label="${f.title} 영상 재생"><i></i><span>${mmss(f.total)}</span></button></div></div><div class="side"><p>${f.about}</p><details><summary>내레이션 글로 읽기</summary><div class="nar">${f.lines.map(l=>`<p>${l}</p>`).join('')}</div></details></div>`;
+ const v=el.querySelector('video'),pl=el.querySelector('.pl'),on=()=>{pl.hidden=true;v.controls=true};pl.onclick=()=>{on();v.play().catch(()=>{})};
+ v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause()))});
+$('papers').innerHTML=[
+['2025','Physics-based Digital Twin Updating and Twin-based Explainable Crack Identification of Mechanical Lap Joint','Reliability Engineering & System Safety','겹쳐 이은 기계 접합부의 균열을 디지털 트윈으로 찾아낸 연구','10.1016/j.ress.2024.110515','paper1'],
+['2022','Digital Twin Approach for On-Load Tap Changers Using Data-driven Dynamic Model Updating and Optimization-based Operating Condition Estimation','Mechanical Systems and Signal Processing','변압기 부품의 동작 상태를 디지털 트윈으로 추정한 연구','10.1016/j.ymssp.2022.109471','paper2'],
+['2022','Estimation of Fatigue Crack Initiation and Growth in Engineering Product Development using a Digital Twin Approach','Reliability Engineering & System Safety','제품 개발 단계에서 피로 균열의 시작과 성장을 예측한 연구','10.1016/j.ress.2022.108721','paper3'],
+['2020','A New Calibration Metric that Considers Statistical Correlation: Marginal Probability and Correlation Residuals','Reliability Engineering & System Safety','모델을 측정값에 맞출 때 쓰는 새 평가 지표를 제안한 연구','10.1016/j.ress.2019.106677','paper4'],
+['2019','Review of statistical model calibration and validation—from the perspective of uncertainty structures','Structural and Multidisciplinary Optimization','모델 보정과 검증 방법을 불확실성 관점에서 정리한 리뷰','10.1007/s00158-019-02270-2','paper5']
+].map(p=>`<li><time>${p[0]}</time><div><a href="https://doi.org/${p[4]}">${p[1]}</a><span>${p[3]} · ${p[2].replace('&','&amp;')}</span></div><video controls playsinline preload="none" poster="video/${p[5]}.jpg" src="video/${p[5]}.mp4" aria-label="${p[3]} 소개 영상"></video></li>`).join('');
+document.querySelectorAll('#papers video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
+const EDU={batt:[['cell_line','파우치 셀 조립 장비'],['coater','전극 슬러리를 얇게 입히는 코팅 롤'],['roll','코팅을 마치고 감겨 나오는 전극'],['pouch','실습에서 만든 파우치 셀'],['electrode','셀에 들어가는 양극과 음극'],['slurry','전극의 재료가 되는 슬러리']],fib:[['fib','시료 단면을 깎아 보는 이온빔 전자현미경'],['fib_screen','전자현미경으로 본 단면과 성분 지도'],['ct_room','X선 CT 장비로 시료를 찍는 실습'],['ct_cell','CT로 내부를 볼 원통형 배터리 셀'],['ct_screen','장비 안의 시료를 보며 촬영 조건 맞추기'],['ct_slice','CT로 본 원통형 셀 내부 단면']],ros:[['ros_room','ROS 2 로봇이 놓인 실습장'],['ros_robot','Jetson Orin을 올린 실습용 이동 로봇'],['ros_arch','센서마다 노드를 나누는 ROS 2 구조'],['ros_comm','토픽, 서비스, 액션 통신 방식 정리'],['ros_ai','Physical AI 모듈별 알고리즘 정리'],['ros_title','강습회 첫 화면']]};
+document.querySelectorAll('.edu').forEach(g=>{const sh=g.querySelector('.shots');sh.innerHTML=EDU[g.dataset.k].map(p=>`<figure><img src="photo/${p[0]}.jpg" alt="${p[1]}" loading="lazy" width="1120" height="840"><figcaption>${p[1]}</figcaption></figure>`).join('');const mv=d=>sh.scrollBy({left:d*sh.firstChild.offsetWidth*1.05,behavior:'smooth'}),sync=()=>{const e=sh.scrollWidth-sh.clientWidth;g.querySelector('.pv').disabled=sh.scrollLeft<4;g.querySelector('.nx').disabled=sh.scrollLeft>e-4;g.querySelector('.bar>div:last-child').hidden=e<4};g.querySelector('.pv').onclick=()=>mv(-1);g.querySelector('.nx').onclick=()=>mv(1);sh.onkeydown=e=>{if(e.key=='ArrowRight'){mv(1);e.preventDefault()}if(e.key=='ArrowLeft'){mv(-1);e.preventDefault()}};sh.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync()});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('em').textContent);$('cp').textContent='복사했습니다'}catch{getSelection().selectAllChildren($('em'));$('cp').textContent='선택했습니다. Ctrl+C를 누르세요'}setTimeout(()=>$('cp').textContent='주소 복사',2400)};
+// 첫 화면 경계선
+const H=$('hero'),K=$('cut'),St=H.querySelector('.stage');let X=innerWidth>900?60:50;const setX=v=>{X=Math.min(95,Math.max(5,v));H.style.setProperty('--x',X+'%');K.setAttribute('aria-valuenow',Math.round(X));window.heroX=X;window.heroDraw?.()};setX(X);
+K.onpointerdown=e=>{K.setPointerCapture(e.pointerId);K.onpointermove=m=>{const r=St.getBoundingClientRect();setX((m.clientX-r.left)/r.width*100)}};K.onpointerup=K.onpointercancel=()=>K.onpointermove=null;K.onkeydown=e=>{const d={ArrowLeft:-3,ArrowRight:3}[e.key];if(d){setX(X+d);e.preventDefault()}};
+}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module">
+import {T,V,clamp,lerp,robot,panel,table,surf,arrow,lights,floorLines,bracket,boltsWall,setPlate,res,lineW} from './lab3d.js';
+import {RoomEnvironment} from './lib/RoomEnvironment.js';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,D=await fetch('fem.json').then(r=>r.json());setPlate(D.plate);
+const mkR=c=>{const r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.setClearColor(0,0);r.toneMapping=T.NoToneMapping;return r};
+const fit=(r,c,box)=>{const w=box.clientWidth,h=box.clientHeight,p=Math.min(devicePixelRatio,1.75);if(c._w!=w||c._h!=h){r.setPixelRatio(p);r.setSize(w,h,false);c._w=w;c._h=h}return[w,h,p]};
+{ // 첫 화면: 같은 순간의 실물과 디지털 트윈
+ const c=document.getElementById('c3'),box=c.parentElement,r=mkR(c);r.shadowMap.enabled=true;const env=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+ const mk=(st,o)=>{const s=new T.Scene();lights(s,st,env);floorLines(s,st);const b=robot(st),p=panel(st,o),a=arrow(st=='real'?'#ff6a3a':'#ee5a12',1.7,.12,st=='real');s.add(b.root,p.G,table(st),a);return{s,b,p,a}};
+ const A=mk('real'),B=mk('twin',{contour:true,grid:true}),cam=new T.PerspectiveCamera(30,1,.1,120);let t=1.2,vis=true,last=0;
+ const draw=()=>{const[w,h,p]=fit(r,c,box),wide=w>900,x=(window.heroX??60)/100;res.value.set(w*p,h*p);lineW.value=1.25*p;
+  const f=.5-.5*Math.cos(t*1.7),am=.3*(.15+.85*f),S=surf(.5,.2),m=surf(-1.25+.35*Math.sin(t*.7),-.9+.25*Math.cos(t*.5));
+  for(const o of[A,B]){o.p.set(am,.4+.6*f);o.a.set(S.p.clone().addScaledVector(S.n,1.75-am),S.n.clone().negate(),1.7);o.b.set(m.p.clone().addScaledVector(m.n,.75),m.n.clone().negate())}
+  const az=(28+4*Math.sin(t*.22))*Math.PI/180,el=.36,d=wide?17.2:Math.max(15.5,15.5*1.35/(w/h));cam.aspect=w/h;cam.position.set(2.7+d*Math.cos(el)*Math.sin(az),1.9+d*Math.sin(el),d*Math.cos(el)*Math.cos(az));cam.lookAt(2.7,1.9,0);
+  if(wide)cam.setViewOffset(w,h,-w*.155,0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();
+  r.setScissorTest(false);r.clear();r.autoClear=false;r.setScissorTest(true);const px=Math.round(w*x);r.setScissor(0,0,px,h);r.render(A.s,cam);r.setScissor(px,0,w-px,h);r.clearDepth();r.render(B.s,cam)};
+ window.heroDraw=()=>{if(still)draw()};new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const ro=new ResizeObserver(()=>draw());ro.observe(box);
+ const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(vis&&!document.hidden){t+=dt;draw()}requestAnimationFrame(loop)};draw();if(!still)requestAnimationFrame(loop);window.heroAt=v=>{t=v;draw()}}
+window.ok3d=1;
+</script>
+</body></html>
